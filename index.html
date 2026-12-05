@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="The Maryland Debate Society at the University of Maryland: our team, tournaments, calendar, merch and how to join."><meta property="og:title" content="Maryland Debate Society"><meta name="theme-color" content="#77040f"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><title>Maryland Debate Society</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&display=swap"><style id="mds-css">/* Layout: MDS house style from the slide template — warm paper, EB Garamond throughout, tracked small-caps labels, maroon section bands; Apple-style scroll scenes on the home page. */
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="The Maryland Debate Society is the University of Maryland's premier debate team, competing in the American Parliamentary Debate Association (APDA)."><link rel="canonical" href="https://marylanddebate.com/"><meta property="og:site_name" content="Maryland Debate Society"><meta property="og:title" content="Maryland Debate Society"><meta property="og:type" content="website"><meta property="og:url" content="https://marylanddebate.com/"><meta property="og:image" content="https://marylanddebate.com/logo-512.png"><meta name="application-name" content="Maryland Debate Society"><meta name="apple-mobile-web-app-title" content="MDS"><meta name="theme-color" content="#77040f"><link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png"><link rel="icon" type="image/png" sizes="192x192" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebSite", "name": "Maryland Debate Society", "alternateName": ["MDS", "Maryland Parliamentary Debate Society", "UMD Debate"], "url": "https://marylanddebate.com/"}, {"@context": "https://schema.org", "@type": "Organization", "name": "Maryland Debate Society", "alternateName": "MDS", "url": "https://marylanddebate.com/", "logo": "https://marylanddebate.com/logo-512.png", "email": "marylanddebate@gmail.com", "foundingDate": "1997", "parentOrganization": {"@type": "CollegeOrUniversity", "name": "University of Maryland, College Park"}, "sameAs": ["https://www.instagram.com/marylanddebate/", "https://www.linkedin.com/company/maryland-debate-society/", "https://terplink.umd.edu/organization/maryland-parliamentary-debate-society"]}]</script><title>Maryland Debate Society | University of Maryland Debate Team</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&display=swap"><style id="mds-css">/* Layout: MDS house style from the slide template — warm paper, EB Garamond throughout, tracked small-caps labels, maroon section bands; Apple-style scroll scenes on the home page. */
 :root{
   --paper:#f9f8f4; --ink:#1c1a19; --muted:#5b5550; --rule:#ddd6ce; --wash:#f1ece6;
   --crimson:#77040f; --crimson-ink:#ffffff; --crimson-soft:#f1e3e1;
@@ -423,7 +423,15 @@ function upcoming(n){ var t = todayISO(); return calItems().filter(function(x){ 
 
 /* ---------- pages ---------- */
 var ROUTES = [["home","About"],["board","Executive Board"],["tournaments","Tournaments"],["calendar","Calendar"],["gallery","Gallery"],["merch","Merch"],["apply","Apply"]];
-function route(){ var h = location.hash.slice(1); return ROUTES.some(function(r){ return r[0] === h; }) ? h : "home"; }
+var HOSTED = !(window.claude && window.claude.use) && /^https?:$/.test(location.protocol);
+function isRoute(h){ return ROUTES.some(function(r){ return r[0] === h; }); }
+function route(){
+  var h = location.hash.slice(1); if(isRoute(h)) return h;
+  if(HOSTED){ var p = location.pathname.replace(/^\/+|\/+$/g, "").split("/")[0]; if(isRoute(p)) return p; }
+  return "home";
+}
+function link(r){ return HOSTED ? (r === "home" ? "/" : "/" + r) : "#" + r; }
+var PAGE_TITLES = {home:"Maryland Debate Society | University of Maryland Debate Team", board:"Executive Board | Maryland Debate Society", tournaments:"Tournaments & Results | Maryland Debate Society", calendar:"Calendar | Maryland Debate Society", gallery:"Gallery | Maryland Debate Society", merch:"Merch | Maryland Debate Society", apply:"Join | Maryland Debate Society"};
 
 function head(label, title, text, actions){
   return '<div class="sec-head rv"><div><span class="label">' + esc(label) + '</span><h2>' + esc(title) + '</h2>' + (text ? '<p>' + esc(text) + '</p>' : "") + '</div><div class="row">' + (actions || "") + '</div></div>';
@@ -434,7 +442,7 @@ function pageHome(){
   var feat = S.gallery.filter(function(g){ return g.featured === "Yes" && g.photo; })[0];
   var cover = S.site.heroPhoto || (feat && feat.photo) || "";
   var motionCard = '<div class="cred rv"><span class="label" style="color:var(--crimson)">' + esc(S.site.credLabel || "The premier debate society at UMD") + '</span><p class="cred-main">' + esc(S.site.credTitle || "") + '</p><div class="cred-row"><div><b>APDA</b><span class="label muted">' + esc(S.site.credLeague || "") + '</span></div></div></div>';
-  var ctas = '<div class="row"><a class="btn primary" href="#apply">Apply to join</a><a class="btn" href="#tournaments">See our season</a>' + setBtn("site", cover ? "Change cover photo & headline" : "Add cover photo & edit headline") + '</div>';
+  var ctas = '<div class="row"><a class="btn primary" href="' + link("apply") + '">Apply to join</a><a class="btn" href="' + link("tournaments") + '">See our season</a>' + setBtn("site", cover ? "Change cover photo & headline" : "Add cover photo & edit headline") + '</div>';
   var up = upcoming(4);
   var tCount = S.tournaments.length;
   var stats = [];
@@ -452,7 +460,7 @@ function pageHome(){
   '<section class="sec"><div class="wrap">' + head("About us", "Who we are", "", setBtn("about","Edit About")) +
     '<p class="mission"><span class="fill">' + esc(S.about.mission) + '</span></p><div style="height:56px"></div><div class="pillars">' +
     (S.about.pillars || []).map(function(l){ var p = splitPair(l, ":"); return '<div class="pillar rv"><h3>' + esc(p[0]) + '</h3><p class="muted">' + esc(p[1]) + '</p></div>'; }).join("") + '</div></div></section>' +
-  '<section class="sec"><div class="wrap">' + head("On the schedule", "What’s next", "Tournaments and internal events, from the calendar.", '<a class="btn small" href="#calendar">Full calendar</a>') +
+  '<section class="sec"><div class="wrap">' + head("On the schedule", "What’s next", "Tournaments and internal events, from the calendar.", '<a class="btn small" href="' + link("calendar") + '">Full calendar</a>') +
     (up.length ? '<div class="list">' + up.map(itemRow).join("") + '</div>' : empty("Nothing scheduled yet.", "Upcoming tournaments and events will appear here.")) + '</div></section>' +
   pressBlock() +
   ((emp.length || editing) ? '<section class="sec placements-sec"><div class="wrap">' + head("Placements", "Where our members have worked", "From federal government and international institutions to consulting and finance.", (li ? '<a class="btn" href="' + esc(li) + '" target="_blank" rel="noopener">Follow us on LinkedIn ↗</a>' : "") + addBtn("employers","Add organization")) +
@@ -634,16 +642,21 @@ function footer(){
   var ig = safeUrl(S.site.instagram);
   return '<footer class="band foot"><div class="wrap"><div><div class="brand" style="margin-bottom:18px">' + (S.site.logoDark ? '<img class="foot-logo" src="' + esc(S.site.logoDark) + '" alt="' + esc(S.site.name) + '">' : '<b>' + esc(S.site.name) + '</b>') + '</div><p class="muted" style="max-width:44ch;font-size:15px">' + esc(S.about.mission) + '</p></div>' +
   '<div><span class="label muted">Contact</span><div style="margin-top:10px;font-size:15px">' + (S.site.contactEmail ? '<code style="user-select:all;overflow-wrap:anywhere">' + esc(S.site.contactEmail) + '</code>' : '<span class="muted">Contact email coming soon</span>') + (ig ? '<div style="margin-top:8px"><a href="' + esc(ig) + '" target="_blank" rel="noopener">Instagram ↗</a></div>' : "") + (safeUrl(S.site.linkedin) ? '<div style="margin-top:8px"><a href="' + esc(safeUrl(S.site.linkedin)) + '" target="_blank" rel="noopener">LinkedIn ↗</a></div>' : "") + (safeUrl(S.site.terplink) ? '<div style="margin-top:8px"><a href="' + esc(safeUrl(S.site.terplink)) + '" target="_blank" rel="noopener">TerpLink ↗</a></div>' : "") + '</div></div>' +
-  '<div><span class="label muted">Explore</span><div style="margin-top:10px;display:grid;gap:6px;font-size:15px">' + ROUTES.slice(1).map(function(r){ return '<a href="#' + r[0] + '">' + r[1] + '</a>'; }).join("") + '</div></div></div></footer>';
+  '<div><span class="label muted">Explore</span><div style="margin-top:10px;display:grid;gap:6px;font-size:15px">' + ROUTES.slice(1).map(function(r){ return '<a href="' + link(r[0]) + '">' + r[1] + '</a>'; }).join("") + '</div></div></div></footer>';
 }
 
 var PAGES = {home:pageHome, board:pageBoard, tournaments:pageTournaments, calendar:pageCalendar, gallery:pageGallery, merch:pageMerch, apply:pageApply};
 var draftBanner = "";
 function render(){
   var r = route();
-  document.title = S.site.name;
-  var nav = '<header class="top"><div class="wrap"><a class="brand" href="#home" aria-label="' + esc(S.site.name) + ' home">' + (S.site.logoLight ? '<img class="brand-logo" src="' + esc(S.site.logoLight) + '" alt="' + esc(S.site.name) + '">' : '<b>' + esc(S.site.name) + '</b>') + '</a><nav class="nav" aria-label="Main">' +
-    ROUTES.map(function(x){ return '<a href="#' + x[0] + '"' + (x[0] === r ? ' aria-current="page"' : "") + '>' + x[1] + '</a>'; }).join("") + '</nav></div></header>';
+  document.title = PAGE_TITLES[r] || S.site.name;
+  if(HOSTED){ try {
+    var DESC = {home:"The Maryland Debate Society is the University of Maryland's premier debate team, competing in the American Parliamentary Debate Association (APDA).", board:"Meet the executive board that runs the Maryland Debate Society at the University of Maryland.", tournaments:"The Maryland Debate Society's APDA tournament schedule, results and Club of the Year standings.", calendar:"Practices, meetings and tournaments for the Maryland Debate Society.", gallery:"Photos of the Maryland Debate Society at tournaments, practices and socials.", merch:"Official Maryland Debate Society merch: shirts, crewnecks, hoodies, hats and more.", apply:"Join the Maryland Debate Society: free to join, travel covered, two practices a week. Applications open in early September and late January."};
+    var md = document.querySelector('meta[name="description"]'); if(md) md.setAttribute("content", DESC[r] || DESC.home);
+    var can = document.querySelector('link[rel="canonical"]'); if(can) can.setAttribute("href", "https://marylanddebate.com" + link(r));
+  } catch(e){} }
+  var nav = '<header class="top"><div class="wrap"><a class="brand" href="' + link("home") + '" aria-label="' + esc(S.site.name) + ' home">' + (S.site.logoLight ? '<img class="brand-logo" src="' + esc(S.site.logoLight) + '" alt="' + esc(S.site.name) + '">' : '<b>' + esc(S.site.name) + '</b>') + '</a><nav class="nav" aria-label="Main">' +
+    ROUTES.map(function(x){ return '<a href="' + link(x[0]) + '"' + (x[0] === r ? ' aria-current="page"' : "") + '>' + x[1] + '</a>'; }).join("") + '</nav></div></header>';
   var bar = "";
   if(editing) bar = '<div class="edbar"><div class="wrap"><span class="msg">' + (publishing ? "Publishing…" : dirty ? "Editing · you have unpublished changes" : "Editing · click any Edit button") + '</span>' +
     (dirty ? '<button class="btn small" data-act="discard">Discard changes</button>' : "") + '<button class="btn small" data-act="exit">Done</button><button class="btn small primary" data-act="publish"' + (!dirty || publishing ? " disabled" : "") + '>Publish changes</button></div></div>';
@@ -805,6 +818,14 @@ document.addEventListener("mousemove", function(ev){
   tip.textContent = t.getAttribute("data-tip"); tip.style.left = Math.min(ev.clientX + 14, window.innerWidth - tip.offsetWidth - 8) + "px"; tip.style.top = (ev.clientY + 14) + "px";
 });
 window.addEventListener("hashchange", function(){ render(); window.scrollTo(0, 0); });
+window.addEventListener("popstate", function(){ render(); });
+document.addEventListener("click", function(e){
+  if(!HOSTED || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  var a = e.target.closest && e.target.closest("a[href]"); if(!a || a.target === "_blank") return;
+  var href = a.getAttribute("href"); if(!/^\/[a-z]*$/.test(href)) return;
+  var p = href.slice(1) || "home"; if(!isRoute(p)) return;
+  e.preventDefault(); if(location.pathname !== href || location.hash){ history.pushState({}, "", href); render(); window.scrollTo(0, 0); }
+});
 
 /* ---------- boot ---------- */
 try { var d = sessionStorage.getItem("mds-draft"); if(d){ if(d === ORIGINAL) sessionStorage.removeItem("mds-draft"); else draftBanner = '<div class="notice"><div class="wrap"><span>You have edits that weren’t published.</span><button class="btn small" data-act="restore">Restore my edits</button><button class="btn small" data-act="dropdraft">Discard</button></div></div>'; } } catch(e){}

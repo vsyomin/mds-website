@@ -3,3 +3,35 @@
 
 [functions]
   directory = "netlify/functions"
+
+# Each section has its own address (marylanddebate.com/board, /tournaments, ...) served by the same page.
+[[redirects]]
+  from = "/board"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/tournaments"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/calendar"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/gallery"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/merch"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/apply"
+  to = "/index.html"
+  status = 200
+
