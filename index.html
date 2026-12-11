@@ -518,7 +518,7 @@ function itemRow(x){
 function rankOf(role){ var r = String(role || "").toLowerCase();
   if(/vice/.test(r)) return /assistant|associate|deputy/.test(r) ? 4.5 : 2;
   if(/president|chair/.test(r)) return 1;
-  if(/director|treasurer|secretary/.test(r)) return 4;
+  if(/director|treasurer|secretary/.test(r)) return 4.8;
   if(/coordinator|chair|manager/.test(r)) return 5;
   if(/historian/.test(r)) return 6;
   if(/junior|freshman|novice/.test(r)) return 8;
